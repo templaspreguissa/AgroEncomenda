@@ -170,10 +170,10 @@
         <section class="pagina" id="pagina-produtos">
             <div class="container">
                 <div class="cabecalho-secao">
-                    <h2>Produtos — mais perto de Uberaba/MG</h2>
+                    <h2>Produtos</h2>
                     <div class="acoes-cabecalho">
                         <button class="btn btn-secundario btn-pequeno" id="btn-simular-compra">Simular uma compra</button>
-                        <button class="btn btn-terciario btn-pequeno" id="filtro-precos">Ver preços de consumidor</button>
+                        <button class="btn btn-terciario btn-pequeno" id="filtro-precos" hidden>Ver preços de loja</button>
                     </div>
                 </div>
                 <div class="grade-produtos" id="lista-produtos"></div>
@@ -198,7 +198,7 @@
             <div class="container">
                 <div class="cabecalho-secao">
                     <h2>Encomendas Abertas</h2>
-                    <button class="btn btn-primario btn-pequeno" id="btn-nova-encomenda">+ Publicar Encomenda</button>
+                    <button class="btn btn-primario btn-pequeno" id="btn-nova-encomenda" hidden>+ Publicar encomenda</button>
                 </div>
                 <div id="lista-encomendas"></div>
             </div>
@@ -223,8 +223,8 @@
                         <label class="radio-label"><input type="radio" name="tipo-pessoa" value="comercio"> Comércio / Loja</label>
                     </div>
                     
-                    <label>Município</label>
-                    <input type="text" id="cad-cidade" placeholder="Ex: Uberaba/MG" value="Uberaba/MG">
+                    <label for="cad-cidade">Município * <span class="dica">(formato Cidade/UF)</span></label>
+                    <input type="text" id="cad-cidade" required placeholder="Ex: Uberaba/MG" autocomplete="address-level2">
                     
                     <label>Senha * <span class="dica">(mínimo 8 caracteres)</span></label>
                     <input type="password" id="cad-senha" required placeholder="Crie uma senha">
@@ -268,7 +268,7 @@
                     <div class="card-painel">
                         <h3>Minha Conta</h3>
                         <div id="dados-painel"></div>
-                        <button class="btn btn-secundario" id="btn-sair">Sair da conta</button>
+                        <button class="btn btn-secundario" id="btn-sair-painel">Sair da conta</button>
                     </div>
                     <div class="card-painel">
                         <h3>Ações Rápidas</h3>
@@ -281,6 +281,10 @@
                     <div class="card-painel">
                         <h3>Minhas Perguntas</h3>
                         <div id="minhas-perguntas"></div>
+                    </div>
+                    <div class="card-painel card-largo" id="card-minhas-encomendas" hidden>
+                        <h3>Minhas encomendas</h3>
+                        <div id="minhas-encomendas"></div>
                     </div>
                 </div>
             </div>
@@ -309,10 +313,18 @@
             </div>
         </section>
 
-        <!-- PÁGINA FAZER PEDIDO -->
-        <section class="pagina" id="pagina-pedido">
-            <div class="container form-container">
-                <h2>Fazer pedido</h2>
+        <!-- PÁGINA DE COMPRA -->
+        <section class="pagina" id="pagina-compra">
+            <div class="container compra-container">
+                <ol class="etapas-compra" id="etapas-compra" aria-label="Etapas da compra">
+                    <li class="feita"><span>1</span> Produto escolhido</li>
+                    <li class="atual" aria-current="step"><span>2</span> Seu pedido</li>
+                    <li><span>3</span> Acompanhar</li>
+                </ol>
+                <h2>Comprar</h2>
+                <div class="compra-grade">
+                <aside class="compra-resumo" id="resumo-compra"></aside>
+                <div class="compra-corpo">
                 <p class="subtitulo-form" id="resumo-pedido"></p>
                 <form id="form-pedido" class="formulario" novalidate>
                     <label for="pedido-quant">Quantidade desejada * <span class="dica" id="dica-quant"></span></label>
@@ -344,9 +356,20 @@
                     <div class="resumo-total" id="resumo-total" aria-live="polite"></div>
                     <p class="erro-form" id="erro-pedido" role="alert"></p>
 
-                    <button type="submit" class="btn btn-primario btn-grande">Enviar proposta</button>
+                    <button type="submit" class="btn btn-primario btn-grande">Enviar pedido</button>
                 </form>
-                <p class="link-abaixo"><a href="#" data-pagina="produto">← Voltar ao produto</a></p>
+                <div class="acompanhar" id="acompanhar-compra" hidden>
+                    <h3>Acompanhe sua compra</h3>
+                    <p class="dica" id="acompanhar-resumo"></p>
+                    <ol class="linha-tempo" id="linha-tempo" aria-live="polite"></ol>
+                    <div class="hero-botoes">
+                        <a href="#" class="btn btn-primario" data-pagina="painel">Ver no painel</a>
+                        <button type="button" class="btn btn-secundario" id="btn-simular-de-novo">Simular outra compra</button>
+                    </div>
+                </div>
+                <p class="link-abaixo"><a href="#" id="voltar-compra">Ver outros produtos</a></p>
+                </div>
+                </div>
             </div>
         </section>
 
@@ -374,6 +397,42 @@
                     <button type="submit" class="btn btn-primario btn-grande">Enviar proposta</button>
                 </form>
                 <p class="link-abaixo"><a href="#" data-pagina="encomendas">← Voltar às encomendas</a></p>
+            </div>
+        </section>
+
+        <!-- PÁGINA PUBLICAR ENCOMENDA -->
+        <section class="pagina" id="pagina-nova-encomenda">
+            <div class="container form-container">
+                <h2>Publicar encomenda</h2>
+                <p class="subtitulo-form">Diga o que sua loja precisa. Os produtores da região mandam propostas e você escolhe uma no seu painel.</p>
+                <form id="form-nova-encomenda" class="formulario" novalidate>
+                    <label for="nova-enc-titulo">O que você precisa? *</label>
+                    <input type="text" id="nova-enc-titulo" required maxlength="120" placeholder="Ex: Alface crespa toda semana">
+
+                    <label for="nova-enc-categoria">Categoria *</label>
+                    <select id="nova-enc-categoria" required>
+                        <option>Hortaliças</option>
+                        <option>Frutas</option>
+                        <option>Ovos</option>
+                        <option>Queijos e laticínios</option>
+                        <option>Bebidas</option>
+                        <option>Grãos</option>
+                        <option>Outros</option>
+                    </select>
+
+                    <label for="nova-enc-quant">Quantidade *</label>
+                    <input type="text" id="nova-enc-quant" required maxlength="60" placeholder="Ex: 300 maços">
+
+                    <label for="nova-enc-cidade">Entregar em * <span class="dica">(formato Cidade/UF)</span></label>
+                    <input type="text" id="nova-enc-cidade" required placeholder="Ex: Uberaba/MG">
+
+                    <label for="nova-enc-prazo">Receber propostas até *</label>
+                    <input type="date" id="nova-enc-prazo" required>
+
+                    <p class="erro-form" id="erro-nova-encomenda" role="alert"></p>
+                    <button type="submit" class="btn btn-primario btn-grande">Publicar encomenda</button>
+                </form>
+                <p class="link-abaixo"><a href="#" data-pagina="encomendas">Ver encomendas abertas</a></p>
             </div>
         </section>
 

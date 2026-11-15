@@ -426,3 +426,65 @@ a { text-decoration: none; color: inherit; }
 .status-recusado { color: var(--cor-perigo); font-weight: 600; }
 .avisos-toast { position: fixed; right: 20px; bottom: 20px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
 .toast { background: var(--cor-primaria); color: var(--cor-fundo); padding: 14px 18px; border-radius: 12px; box-shadow: var(--sombra-forte); max-width: 320px; animation: aparecer 0.3s ease; }
+
+/* ---------- elementos escondidos (o atributo hidden vale mesmo em botões com display próprio) ---------- */
+[hidden] { display: none !important; }
+
+/* ---------- página de compra ---------- */
+.compra-container { max-width: 980px; margin: 40px auto 60px; }
+.compra-container > h2 { color: var(--cor-primaria); font-size: 2rem; margin: 8px 0 22px; }
+.etapas-compra { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; padding: 0; margin: 0; }
+.etapas-compra li { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #ece3cf; color: var(--cor-texto-suave); font-weight: 600; font-size: 0.92rem; }
+.etapas-compra li span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cor-fundo-claro); color: var(--cor-texto); font-size: 0.85rem; }
+.etapas-compra li.feita { background: #dfe9d3; color: var(--cor-primaria); }
+.etapas-compra li.feita span { background: var(--cor-secundaria); color: #fff; }
+.etapas-compra li.atual { background: var(--cor-primaria); color: var(--cor-fundo-claro); }
+.etapas-compra li.atual span { background: var(--cor-ocre); color: var(--cor-texto); }
+.compra-grade { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+.compra-resumo { position: sticky; top: 90px; background: var(--cor-fundo-claro); border: 1px solid var(--cor-borda); border-radius: var(--raio-borda); overflow: hidden; box-shadow: var(--sombra); }
+.compra-resumo-corpo { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+.compra-resumo .categoria { font-size: 0.78rem; color: var(--cor-texto-suave); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.compra-resumo h3 { font-size: 1.5rem; }
+.compra-resumo .preco { font-family: var(--fonte-titulo); font-size: 1.55rem; font-weight: 700; color: var(--cor-primaria); }
+.compra-resumo .preco span { font-family: var(--fonte-texto); font-size: 0.9rem; color: var(--cor-texto-suave); font-weight: 400; }
+.compra-resumo .tag { align-self: flex-start; margin-top: 6px; }
+.compra-corpo { background: var(--cor-fundo-claro); padding: 32px; border-radius: var(--raio-borda); box-shadow: var(--sombra-forte); border: 1px solid var(--cor-borda); }
+.compra-corpo .subtitulo-form { margin-top: 0; }
+.card-comprar { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--cor-destaque); }
+.vitrine-dica { margin: 18px 0 4px; }
+
+/* ---------- linha do tempo da compra ---------- */
+.acompanhar h3 { color: var(--cor-primaria); font-size: 1.5rem; margin-bottom: 4px; }
+.linha-tempo { list-style: none; padding: 0; margin: 22px 0 26px; position: relative; }
+.linha-tempo::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--cor-borda); }
+.linha-tempo li { position: relative; padding: 0 0 18px 40px; color: var(--cor-texto-suave); font-weight: 500; }
+.linha-tempo li::before { content: ""; position: absolute; left: 4px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--cor-fundo-claro); border: 2px solid var(--cor-borda); transition: background 0.3s ease, border-color 0.3s ease; }
+.linha-tempo li.feita { color: var(--cor-primaria); }
+.linha-tempo li.feita::before { background: var(--cor-secundaria); border-color: var(--cor-secundaria); }
+.linha-tempo li.atual { color: var(--cor-texto); font-weight: 700; }
+.linha-tempo li.atual::before { background: var(--cor-ocre); border-color: var(--cor-ocre); box-shadow: 0 0 0 5px rgba(217,164,65,0.25); animation: pulsar 1.4s ease-in-out infinite; }
+.linha-tempo li.recusada { color: var(--cor-perigo); font-weight: 700; }
+.linha-tempo li.recusada::before { background: var(--cor-perigo); border-color: var(--cor-perigo); }
+@keyframes pulsar { 50% { box-shadow: 0 0 0 9px rgba(217,164,65,0.08); } }
+
+/* ---------- encomendas ---------- */
+.encomenda-fechada { opacity: 0.75; }
+.card-largo { grid-column: 1 / -1; }
+.encomenda-minha { padding: 14px 0; border-bottom: 1px solid var(--cor-borda); }
+.encomenda-minha:last-child { border-bottom: 0; }
+.tag-fechada { background: #dfe9d3; color: var(--cor-primaria); }
+.ofertas { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.oferta { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 14px; background: var(--cor-fundo); border-radius: 12px; font-size: 0.95rem; }
+.oferta-aceita { background: #dfe9d3; }
+.oferta .btn { margin-top: 0 !important; flex-shrink: 0; }
+
+@media (max-width: 768px) {
+    .compra-container { margin: 20px 16px 40px; }
+    .compra-grade { grid-template-columns: 1fr; }
+    .compra-resumo { position: static; }
+    .compra-corpo { padding: 22px; }
+    .oferta { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .linha-tempo li.atual::before { animation: none; }
+}

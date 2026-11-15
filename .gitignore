@@ -1,0 +1,11 @@
+# Ambiente virtual do Python
+.venv/
+venv/
+
+# Banco local criado pelo backend
+backend/agro.db
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
