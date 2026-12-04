@@ -601,7 +601,7 @@ function prepararFormEncomenda() {
   const e = encomendaSelecionada
   if (!e) return
   document.getElementById('resumo-encomenda').innerHTML =
-    `<strong>${e.titulo}</strong> · ${e.quantidade} para ${e.comprador} · até ${e.prazo}`
+    `<strong>${escaparHtml(e.titulo)}</strong> · ${escaparHtml(e.quantidade)} para ${escaparHtml(e.comprador)} · até ${escaparHtml(e.prazo)}`
   document.getElementById('dica-enc-quant').textContent = `(pedido: ${e.quantidade})`
   document.getElementById('enc-quant').value = parseInt(e.quantidade) || ''
   document.getElementById('erro-encomenda').textContent = ''
@@ -1063,9 +1063,9 @@ function carregarPainel() {
 
   document.getElementById('saudacao-usuario').textContent = `Olá, ${usuarioAtual.nome}!`
   document.getElementById('dados-painel').innerHTML = `
-    <p><strong>E-mail:</strong> ${usuarioAtual.email}</p>
+    <p><strong>E-mail:</strong> ${escaparHtml(usuarioAtual.email)}</p>
     <p><strong>Perfil:</strong> ${usuarioAtual.tipo === 'produtor' ? 'Produtor' : usuarioAtual.tipo === 'comercio' ? 'Comércio' : 'Consumidor'}</p>
-    <p><strong>Cidade:</strong> ${usuarioAtual.cidade}</p>
+    <p><strong>Cidade:</strong> ${escaparHtml(usuarioAtual.cidade)}</p>
   `
 
   const acoes = {
@@ -1095,10 +1095,10 @@ function carregarPainel() {
   } else {
     areaPerguntas.innerHTML = minhasPerguntas.map(q => `
       <div class="proposta-item">
-        <p><strong>${q.produtor}</strong> · ${q.assunto}</p>
+        <p><strong>${escaparHtml(q.produtor)}</strong> · ${escaparHtml(q.assunto)}</p>
         <p class="pergunta-texto">“${escaparHtml(q.texto)}”</p>
         ${q.resposta
-          ? `<p class="resposta-produtor"><strong>Resposta:</strong> ${q.resposta}</p>`
+          ? `<p class="resposta-produtor"><strong>Resposta:</strong> ${escaparHtml(q.resposta)}</p>`
           : '<p class="status-pendente">Aguardando resposta…</p>'}
       </div>
     `).join('')
@@ -1109,8 +1109,8 @@ function carregarPainel() {
   } else {
     document.getElementById('minhas-propostas').innerHTML = minhasPropostas.map(p => `
       <div class="proposta-item">
-        <p><strong>${p.produto}</strong> · ${p.produtor || ''}</p>
-        <p>Quantidade: ${p.quantidade} · ${moeda(p.valorUnit)}/unidade · Total ${moeda(p.total || 0)}</p>
+        <p><strong>${escaparHtml(p.produto)}</strong> · ${escaparHtml(p.produtor || '')}</p>
+        <p>Quantidade: ${escaparHtml(p.quantidade)} · ${moeda(p.valorUnit)}/unidade · Total ${moeda(p.total || 0)}</p>
         <p>Entrega: ${p.data}</p>
         <p class="${p.status === 'Recusada' ? 'status-recusado' : p.status === 'Pendente' ? 'status-pendente' : 'status-aceito'}">Status: ${p.status === 'Pendente' && p.simulada === false ? 'Aguardando o comprador escolher' : p.status}</p>
       </div>
